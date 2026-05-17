@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPSC — Economy, Banking & IR Flashcards</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d0d18;--surf:#13131f;--card:#1a1a2c;--card2:#1f1f35;--acc:#c8a24a;--acc2:#7a6128;--txt:#e2ddd2;--dim:#7a7468;--mid:#a09880;--cor:#256b44;--cor2:#0a2218;--cor3:#3dba7e;--inc:#8b2828;--inc2:#250a0a;--inc3:#f07070;--bdr:#222238;--bdr2:#2e2e50}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;display:flex;flex-direction:column}
+header{background:var(--surf);border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:52px;flex-shrink:0;gap:12px}
+.h-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--acc);white-space:nowrap}
+.h-stats{display:flex;align-items:center;gap:16px;font-size:0.8rem;color:var(--mid);flex-wrap:wrap}
+.h-stat span{color:var(--txt);font-weight:600}.h-stat.c span{color:var(--cor3)}.h-stat.i span{color:var(--inc3)}
+.btn-rst{padding:4px 12px;border-radius:20px;border:1px solid var(--inc);background:none;color:var(--inc3);font-family:'DM Sans',sans-serif;font-size:0.75rem;cursor:pointer;transition:.2s}
+.btn-rst:hover{background:var(--inc);color:#fff}
+#layout{display:flex;flex:1;overflow:hidden}
+#sb{width:240px;flex-shrink:0;background:var(--surf);border-right:1px solid var(--bdr);overflow-y:auto;display:flex;flex-direction:column}
+.sb-hd{font-size:0.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);padding:14px 14px 6px;flex-shrink:0}
+.tb{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 14px;background:none;border:none;border-left:2px solid transparent;color:var(--mid);font-family:'DM Sans',sans-serif;font-size:0.75rem;cursor:pointer;text-align:left;transition:.15s;line-height:1.3}
+.tb:hover{background:rgba(200,162,74,.06);color:var(--txt)}.tb.act{background:rgba(200,162,74,.1);color:var(--acc);border-left-color:var(--acc)}.tb.done .tp{color:var(--cor3)}
+.tp{font-size:.68rem;font-weight:600;color:var(--dim);white-space:nowrap;margin-left:6px;flex-shrink:0}
+#main{flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 20px 12px;overflow:hidden;gap:12px}
+.mbar{display:flex;align-items:center;gap:8px;width:100%;max-width:760px;flex-shrink:0}
+.mb{padding:6px 16px;border-radius:20px;border:1px solid var(--bdr2);background:var(--surf);color:var(--mid);font-family:'DM Sans',sans-serif;font-size:.8rem;cursor:pointer;transition:.2s}
+.mb:hover{border-color:var(--acc2);color:var(--txt)}.mb.act{background:var(--acc);color:#000;border-color:var(--acc);font-weight:600}
+.mb.inc-mb{border-color:var(--inc);color:var(--inc3)}.mb.inc-mb:hover,.mb.inc-mb.act{background:var(--inc);color:#fff;border-color:var(--inc)}
+.cpos{margin-left:auto;font-size:.8rem;color:var(--dim)}
+.cwrap{width:100%;max-width:760px;perspective:1400px;flex-shrink:0}
+.ci{position:relative;width:100%;min-height:380px;transform-style:preserve-3d;transition:transform .52s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.ci.fl{transform:rotateY(180deg);cursor:default}
+.cf{position:absolute;inset:0;min-height:380px;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--bdr);display:flex;flex-direction:column;overflow:hidden}
+.cf-front{background:var(--card);align-items:center;justify-content:center;padding:36px 40px}
+.cf-back{background:var(--card2);transform:rotateY(180deg);padding:28px 36px}
+.flbl{font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;color:var(--acc2);margin-bottom:18px}
+.fq{font-family:'Playfair Display',serif;font-size:1.25rem;line-height:1.65;text-align:center;color:var(--txt)}
+.fhint{margin-top:22px;font-size:.72rem;color:var(--dim);display:flex;align-items:center;gap:5px}
+.fbadge{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+.fbadge.c{background:var(--cor2);color:var(--cor3);border:1px solid var(--cor)}.fbadge.i{background:var(--inc2);color:var(--inc3);border:1px solid var(--inc)}
+.blbl{font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;color:var(--acc);margin-bottom:14px;flex-shrink:0}
+.fa{font-size:1rem;line-height:1.75;color:var(--txt);flex:1;overflow-y:auto;padding-right:4px}
+.fa .ai{display:block;padding:4px 0 4px 12px;border-left:2px solid var(--acc2);margin-bottom:5px}
+.fa .ai:last-of-type{margin-bottom:0}
+.arow{display:flex;gap:10px;margin-top:18px;flex-shrink:0}
+.bc,.bi{flex:1;padding:12px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:.2s;border-width:2px;border-style:solid}
+.bc{border-color:var(--cor);background:var(--cor2);color:var(--cor3)}.bc:hover{background:var(--cor);color:#fff}
+.bi{border-color:var(--inc);background:var(--inc2);color:var(--inc3)}.bi:hover{background:var(--inc);color:#fff}
+.nav{display:flex;align-items:center;gap:12px;width:100%;max-width:760px;flex-shrink:0}
+.na{width:40px;height:40px;border-radius:50%;border:1px solid var(--bdr2);background:var(--surf);color:var(--mid);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0}
+.na:hover:not(:disabled){border-color:var(--acc2);color:var(--txt)}.na:disabled{opacity:.3;cursor:not-allowed}
+.pbar{flex:1;height:3px;background:var(--bdr);border-radius:2px;overflow:hidden}
+.pfill{height:100%;background:var(--acc);border-radius:2px;transition:width .3s}
+.khint{font-size:.68rem;color:var(--dim);text-align:center;flex-shrink:0}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:2px}
+@media(max-width:700px){#sb{width:180px}.fq{font-size:1rem}.cf-front,.cf-back{padding:22px 20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="h-title">UPSC — Economy, Banking &amp; IR Flashcards</div>
+  <div class="h-stats">
+    <span class="h-stat">Total&nbsp;<span id="gs-t">—</span></span>
+    <span class="h-stat c">✓&nbsp;<span id="gs-c">0</span></span>
+    <span class="h-stat i">✗&nbsp;<span id="gs-i">0</span></span>
+    <button class="btn-rst" onclick="resetAll()">↺ Reset All</button>
+  </div>
+</header>
+<div id="layout">
+  <nav id="sb"></nav>
+  <main id="main">
+    <div class="mbar">
+      <button class="mb act" id="mb-all" onclick="setMode('all')">All Cards</button>
+      <button class="mb inc-mb" id="mb-inc" onclick="setMode('incorrect')">✗ Revise Incorrect</button>
+      <span class="cpos" id="cpos">—</span>
+    </div>
+    <div class="cwrap">
+      <div class="ci" id="ci" onclick="handleClick(event)">
+        <div class="cf cf-front" id="cf-front">
+          <div class="flbl">Question</div>
+          <div class="fq" id="fq"></div>
+          <div class="fhint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 10l5 5 5-5"/></svg>Click to reveal answer</div>
+          <div class="fbadge" id="fbadge" style="display:none"></div>
+        </div>
+        <div class="cf cf-back" id="cf-back">
+          <div class="blbl">Answer</div>
+          <div class="fa" id="fa"></div>
+          <div class="arow">
+            <button class="bi" onclick="mark('incorrect')">✗ Incorrect</button>
+            <button class="bc" onclick="mark('correct')">✓ Correct</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="na" id="na-p" onclick="go(-1)">←</button>
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
+      <button class="na" id="na-n" onclick="go(1)">→</button>
+    </div>
+    <div class="khint">Space / Enter: flip &nbsp;·&nbsp; ← →: navigate &nbsp;·&nbsp; C: correct &nbsp;·&nbsp; X: incorrect</div>
+  </main>
+</div>
+<script>
+const T=[
+/* ── 1. RBI, BANKING & PAYMENTS ───────────────────────────────── */
+{t:'RBI, BANKING & PAYMENTS',c:[
+{q:'RBI\'s Ways & Means Advances — facilities and rates.',a:'<span class="ai">SDF (Special Drawing Facility): Against CSF/GRF collateral: Repo Rate − 2% (Cheapest option). Against G-Secs/ATBs collateral: Repo Rate − 1%</span><span class="ai">Normal WMA (Clean/Unsecured): Up to 3 months: Repo Rate. Beyond 3 months: Repo Rate + 1%</span><span class="ai">Overdraft (OD): Up to 100% of WMA limit: Repo Rate + 2%. Beyond 100% of WMA limit: Repo Rate + 5% (Maximum penalty)</span><span class="ai">PRELIMS TRAP — Dual Meaning of "SDF": SDF for States = States BORROW money from RBI (requires collateral). SDF for Banks = Banks PARK excess money with RBI (entirely collateral-free).</span>'},
+{q:'What is the Guarantee Redemption Fund (GRF)?',a:'Established in Public Account of India from 1999–2000. Fed through budgetary appropriations. 15 States set up GRF on 12th Finance Commission recommendation. Maintained OUTSIDE consolidated fund of States. Cannot be used for anything except redemption of loans.'},
+{q:'What is the Lead Bank Scheme origin?',a:'Gadgil Committee (1969): Introduced "Area Approach" → paved way for Lead Bank Scheme (LBS). Ghosh Committee (1982): Reviewed and strengthened existing LBS (did NOT create it).'},
+{q:'Which committee recommended the establishment of Payments Banks in 2014?',a:'Nachiket Mor Committee.'},
+{q:'What is the primary objective of Payments Banks?',a:'Financial inclusion through the use of technology.'},
+{q:'Can Payments Banks issue loans or credit cards?',a:'No.'},
+{q:'What is the maximum balance a Payments Bank can hold per individual customer?',a:'₹2,00,000 (increased from ₹1 lakh in 2021).'},
+{q:'What percentage of their deposits must Payments Banks invest in Government Securities (G-Secs)?',a:'At least 75% (in G-Secs with maturity up to one year).'},
+{q:'Are Payments Banks allowed to accept NRI deposits?',a:'No.'},
+{q:'What types of deposits can Payments Banks accept?',a:'Demand deposits (Savings and Current accounts) only.'},
+{q:'Name two examples of Payments Banks in India.',a:'India Post Payments Bank and Airtel Payments Bank.'},
+{q:'What are Payments Banks?',a:'Recommended by Nachiket Mor Committee (2014). Cannot issue loans/credit cards. Max balance: ₹2 lakh per customer. Must invest 75% of deposits in G-Secs (up to 1 year maturity). Cannot accept NRI deposits.'},
+{q:'What are Small Finance Banks (SFBs) requirements to become Universal Banks (RBI 2024 guidelines)?',a:'Must be listed. Minimum net worth ₹1,000 crore. Scheduled bank status. Profitable for at least 5 years. Gross NPAs &lt;3%, Net NPAs &lt;1% consistently for previous 2 years.'},
+{q:'What is RBI Section 47 surplus profit allocation?',a:'Mandatory deductions before transfer to Central Government: bad/doubtful debts, depreciation in assets, staff/superannuation contributions, other standard banker provisions. Economic Capital Framework (ECF) from 2019 (Bimal Jalan Committee): Contingency Risk Buffer (CRB) must be maintained at 6–6.5% of total balance sheet (revised to 6.5% in 2024). Only surplus AFTER CRB can be transferred to government.'},
+{q:'What is a Wilful Defaulter?',a:'Borrower with FINANCIAL ABILITY to repay but deliberately chooses not to. Classified if outstanding ≥₹25 lakh. Must meet at least one of: Capacity Rule, Diversion of Funds, Siphoning of Funds, Disposal of Collateral. Under IBC Section 29A: BARRED from bidding for stressed assets.'},
+{q:'What is a Certificate of Deposit (CD)?',a:'Way for banks to borrow large amounts of short-term cash. NO collateral — issued as "Usance Promissory Note" → unsecured. Can be issued by: Scheduled Commercial Banks (excluding RRBs and LABs), select All-India FIs (NABARD, SIDBI, NHB, EXIM). Freely transferable negotiable instruments — can be traded in secondary market.'},
+{q:'What is TReDS?',a:'Trade Receivables Discounting System. Electronic platform facilitating financing/discounting of trade receivables of MSMEs through multiple financiers. Regulated by RBI (NOT SEBI). Enables MSMEs to get financial assistance at competitive terms without collateral.'},
+{q:'What is the National NACH?',a:'National Automated Clearing House. Implemented by NPCI. For interbank, high-volume, electronic, repetitive/periodic transactions. Used for subsidy distributions, dividends, salaries, and collections for utilities, insurance, mutual funds.'},
+{q:'What is UPI Lite X?',a:'Enables FULLY OFFLINE payments — no network required for either sender or receiver. Works in low-connectivity areas.'},
+{q:'What is the Positive Pay System?',a:'Anti-fraud measure — cheque issuer must electronically submit minimum details (date, beneficiary name, amount) to drawee bank via SMS, mobile app, internet banking, or ATM. Details cross-checked with presented cheque by Cheque Truncation System (CTS).'},
+{q:'What is UPI MDR?',a:'Merchant Discount Rate (MDR) up to 0.30% for UPI P2M (Person to Merchant) transactions. Since January 2020: MDR is ZERO for RuPay Debit Card and BHIM-UPI. Built on IMPS and integrates with AePS. Each transaction has 12-digit Unique Transaction Reference (UTR)/UPI Reference Number.'},
+{q:'What is the Deposit Insurance (DICGC) coverage?',a:'₹5 lakh per depositor per bank (principal + interest). All commercial banks including foreign bank branches, LABs, RRBs covered. Primary cooperative societies: NOT insured. NBFC deposits: NOT insured.'},
+{q:'What is the primary function of RBI Agency Banks?',a:'To conduct government business transactions (e.g., state taxes, GST, VAT, stamp duty, pensions).'},
+{q:'Name 3 Private Banks that serve as RBI Agency Banks.',a:'(Any three) Bandhan, Axis, City Union, DCB, Federal, HDFC, ICICI.'},
+{q:'Name 3 Public Sector Banks (PSBs) that serve as RBI Agency Banks.',a:'(Any three) Bank of Baroda, Bank of India, Bank of Maharashtra, Canara, Central Bank of India, Indian Bank, Indian Overseas Bank.'},
+{q:'What is the Priority Sector Lending (PSL) target requirement for Small Finance Banks (SFBs)?',a:'75% (compared to 40% for universal banks).'},
+{q:'For Small Finance Banks, at least 50% of their loan portfolio must consist of loans up to what amount?',a:'₹25 lakh.'},
+{q:'Do Small Finance Banks have a ₹2 lakh ceiling on accepting deposits?',a:'No (they can accept all deposit types without this ceiling).'},
+]},
+/* ── 2. FINANCIAL INSTRUMENTS & MARKETS ───────────────────────── */
+{t:'FINANCIAL INSTRUMENTS & MARKETS',c:[
+{q:'What is a Certificate of Deposit (CD)?',a:'An unsecured "Usance Promissory Note" used by banks to borrow large amounts of short-term cash.'},
+{q:'Which entities are EXCLUDED from issuing Certificates of Deposit?',a:'RRBs (Regional Rural Banks), Local Area Banks, and NBFCs.'},
+{q:'Can a Certificate of Deposit be traded before it reaches maturity?',a:'Yes; they are freely transferable negotiable instruments with no lock-in period.'},
+{q:'Open Market Operations vs. Quantitative Easing.',a:'<span class="ai">OMO: Manage short-term rates daily, buy/sell short-term G-Secs, temporary/routine — "fine-tuning the engine."</span><span class="ai">QE: Stimulate when rates are zero, buy long-term bonds/corporate debt/mortgages, long-term commitment — "jump-starting the car."</span>'},
+{q:'Money Supply formulas — NM1, NM2, NM3.',a:'<span class="ai">NM1 = Currency with Public + Demand Deposits + \'Other\' Deposits with RBI</span><span class="ai">NM2 = NM1 + Time Liabilities portion of Savings Deposits + CDs + Short-term Term Deposits (up to 1 year)</span><span class="ai">NM3 = NM2 + Term Deposits (above 1 year) + Call/Term Borrowings from Non-depository Financial Corporations</span>'},
+{q:'What is Yield Curve Inversion?',a:'Short-term interest rates exceed long-term rates → investors expect future rate cuts → long-term bond prices rise (yields fall). Historically precedes recessions.'},
+{q:'What is a Commercial Paper (CP)?',a:'Short-term, unsecured promissory note issued by corporations for working capital. Issued at discount, redeemed at face value — zero-coupon instruments.'},
+{q:'What is Electronic Gold Receipt (EGR)?',a:'Like a "cloakroom ticket" for gold. Deposit physical gold → get digital EGR in Demat account. Regulated by SEBI. Classified as "Securities" under SCRA, 1956.'},
+{q:'Are Participatory Notes (P-Notes) issued by the RBI?',a:'No (They are issued by SEBI-registered FIIs/FPIs overseas).'},
+{q:'What is the primary purpose of a Participatory Note (P-Note)?',a:'To allow foreign investors to invest in Indian markets without registering with SEBI directly.'},
+{q:'What are the three standard maturities for Marketable (Standard) T-Bills?',a:'91-day, 182-day, and 364-day.'},
+{q:'At what price are Standard T-Bills issued and redeemed?',a:'Issued at a discount (zero-coupon) and redeemed at face value.'},
+{q:'What is the standard maturity period of an Intermediate (Non-Marketable) T-Bill?',a:'14 days.'},
+{q:'Who are the ONLY entities that can be issued Intermediate T-Bills?',a:'State Governments and select foreign central banks.'},
+{q:'What are Transferable Development Rights (TDR)?',a:'An urban planning compensation mechanism granting extra Floor Space Index (FSI) to a landowner who surrenders land for public use.'},
+{q:'Can a TDR certificate be used on the same plot of land that was surrendered?',a:'No, it must be used on a DIFFERENT plot.'},
+{q:'Can landowners sell their TDR certificates to developers?',a:'Yes (they are tradable financial assets).'},
+{q:'Which organization compiles and releases the Purchasing Managers Index (PMI) monthly?',a:'S&amp;P Global.'},
+{q:'Does the Purchasing Managers Index (PMI) cover manufacturing, services, or both?',a:'Both.'},
+{q:'In the PMI, what does a score above 50 indicate?',a:'Expansion.'},
+]},
+/* ── 3. ECONOMIC THEORY & CONCEPTS ────────────────────────────── */
+{t:'ECONOMIC THEORY & CONCEPTS',c:[
+{q:'What is the formula for the Current Ratio?',a:'Current Assets ÷ Current Liabilities.'},
+{q:'What does the Current Ratio measure?',a:'Liquidity (a company\'s ability to meet its short-term financial obligations).'},
+{q:'If a company\'s Current Ratio is below 1, what does it indicate?',a:'Its current liabilities exceed its current assets; the company may struggle to meet short-term obligations.'},
+{q:'What is the GDP Deflator?',a:'A measure of price level changes across all goods and services produced in the economy.'},
+{q:'What is the formula for the GDP Deflator?',a:'(Nominal GDP ÷ Real GDP) × 100.'},
+{q:'How does the GDP Deflator differ from the CPI?',a:'CPI uses a fixed basket of goods; the GDP Deflator covers everything produced and automatically adjusts the basket as the economy changes.'},
+{q:'How is Insurance Penetration calculated?',a:'Total premiums collected as a percentage of the country\'s GDP.'},
+{q:'What does a higher Insurance Penetration rate indicate?',a:'A more developed insurance market.'},
+{q:'What is the Kuznets Curve?',a:'Economic growth initially leads to greater inequality, then reduces inequality as workers and investors catch up (inverted U-curve). Simon Kuznets — Nobel Prize winner.'},
+{q:'What is the Ricardian Equivalence?',a:'"Government Debt today is just a Tax tomorrow." Rational citizens save when government borrows (anticipating future taxes) → no net increase in consumption. Debt financing has the SAME effect as tax financing on the economy today.'},
+{q:'What is Isobutanol\'s chemical formula?',a:'C₄H₁₀O — one of four butanol isomers.'},
+{q:'What are the four "K" shapes of economic recovery?',a:'V-shaped (sharp fall + sharp recovery), U-shaped (prolonged stagnation before recovery), W-shaped (double-dip recession), K-shaped (unequal — some sectors thrive, others decline). Also: L-shaped (depression/lost decade), Swoosh-shaped (slow grinding recovery), J-shaped (surging beyond pre-recession level), Z-shaped (stimulus overdrive then correction).'},
+{q:'What is Automatic Stabilizer "shock absorber" logic?',a:'<span class="ai">Progressive Income Taxes: Boom → higher bracket → more tax → cools economy. Recession → lower bracket → less tax → more money in pockets.</span><span class="ai">Transfer Payments: Boom → fewer unemployment claims → less government spending out. Recession → more claims → more money pumped in.</span>NO new legislation required.'},
+{q:'What is Engel\'s Law?',a:'As household income rises, the PERCENTAGE of income spent on food DECREASES (though total food spending increases). Remaining percentage goes to comfort/luxury goods.'},
+{q:'What is Bennett\'s Law?',a:'As incomes rise, people eat relatively fewer starchy staple foods and more nutrient-dense meats, oils, sweeteners, fruits, and vegetables.'},
+{q:'Distinguish public good, private good in terms of economic properties.',a:'Public good: Non-excludable + Non-rivalrous. Still has opportunity cost (scarce resources needed for production) — free-rider problem means government provides, funded by taxpayers.'},
+{q:'What is the Head Count Ratio (HCR)?',a:'The simplest and most widely used measure of poverty (proportion of population living below the poverty line).'},
+{q:'What is the denominator in the standard Unemployment Rate (UR) formula?',a:'The Labour Force (NOT the total working-age population).'},
+{q:'What is the "Natural Rate of Unemployment"?',a:'Frictional + Structural unemployment.'},
+{q:'What is "Open Unemployment"?',a:'When a person voluntarily or involuntarily keeps out of certain jobs.'},
+{q:'What is "Underemployment"?',a:'Being employed but not in a desired capacity (in terms of compensation, hours, or skill level).'},
+{q:'In India\'s official NSO/PLFS calculation, what is the denominator for the Labour Force Participation Rate (LFPR)?',a:'Total Population (NOT just the working-age group, which artificially lowers India\'s rate globally).'},
+{q:'In an elasticity formula, what goes in the numerator and denominator?',a:'Numerator = Effect (% change in quantity), Denominator = Cause (% change in price/income).'},
+{q:'If Income Elasticity is positive, the good is a ___; if negative, it is an ___ good.',a:'Normal good; Inferior good.'},
+{q:'If Cross Elasticity is positive, the goods are ___; if negative, they are ___.',a:'Substitutes; Complements.'},
+{q:'What elasticity value indicates "Perfectly inelastic"?',a:'E = 0.'},
+{q:'On a demand graph, a steep curve indicates demand is ___, while a flat curve indicates demand is ___.',a:'Inelastic; Elastic.'},
+{q:'What is a Sunk Cost?',a:'A past cost that cannot be recovered (e.g., a non-refundable ticket).'},
+{q:'According to rational decision-making, how should sunk costs be treated for future choices?',a:'They should be IGNORED.'},
+{q:'What is Opportunity Cost?',a:'The value of the next best alternative forgone when making a choice.'},
+{q:'For what type of goods is the Opportunity Cost ZERO?',a:'Free Goods (e.g., breathing air).'},
+{q:'Do public goods (like national defence) have an opportunity cost?',a:'Yes (it is borne by taxpayers through government spending).'},
+{q:'What does Financial Leverage measure?',a:'The proportion of debt in total capital (D/E or D/(D+E)).'},
+{q:'If a company has high financial leverage, does it rely more on debt or equity?',a:'Debt.'},
+{q:'What is the formula for the Current Ratio?',a:'Current Assets ÷ Current Liabilities.'},
+{q:'If a company\'s Current Ratio is below 1, what does it suggest?',a:'The company may struggle to meet short-term financial obligations.'},
+{q:'What type of capital covers permanent/long-term financial needs (like vehicles or IPR)?',a:'Fixed Capital.'},
+{q:'What type of capital is required for current assets like raw materials?',a:'Working Capital.'},
+{q:'What is the difference between Fixed Working Capital and Variable Working Capital?',a:'Fixed = Permanent minimum level of current assets; Variable = Fluctuates with business volume.'},
+{q:'In BoP, what is the key test to distinguish Capital vs. Revenue expenditure?',a:'Does it create a cross-border debt (liability) or change ownership of a cross-border asset?'},
+{q:'Is the repayment of a loan PRINCIPAL a Capital or Revenue expenditure?',a:'Capital (it reduces a liability).'},
+{q:'Is the payment of loan INTEREST a Capital or Revenue expenditure?',a:'Revenue (liability remains unchanged).'},
+{q:'What is the difference between NEER and REER?',a:'NEER measures nominal competitiveness, while REER is NEER adjusted for inflation differentials (real competitiveness).'},
+{q:'If the Real Effective Exchange Rate (REER) is greater than 100, is the currency overvalued or undervalued?',a:'Overvalued.'},
+{q:'What is the Buyer\'s Law (Competitive Exclusion) — four key events?',a:'<span class="ai">Event A (Gause\'s Experiment): Direct niche overlap → competitive exclusion (loser crashes to zero).</span><span class="ai">Event B (Resource Partitioning): Coexistence through niche differentiation.</span><span class="ai">Event C (Character Displacement): Physical evolution to exploit different parts of same niche.</span><span class="ai">Event D (Competitive Release): Removal of dominant competitor → restricted species expands niche.</span>'},
+{q:'What is Insurance Penetration?',a:'Measured as total premiums collected as a PERCENTAGE of GDP. Key parameter for assessing insurance sector development.'},
+]},
+/* ── 4. ECONOMY — INDICES, SCHEMES & BODIES ───────────────────── */
+{t:'ECONOMY — INDICES, SCHEMES & BODIES',c:[
+{q:'What does the Index of Industrial Production (IIP) measure?',a:'The growth of the manufacturing, mining, and electricity sectors.'},
+{q:'What percentage weight do the Eight Core Industries (ICI) hold within the IIP?',a:'40.27%.'},
+{q:'Name the three highest-weighted sectors in the Index of Eight Core Industries (ICI).',a:'Refinery Products (highest) > Electricity (19.85%) > Steel (17.92%). (Note: Coal is 10.33%)'},
+{q:'What is Navratna Status?',a:'Granted by Department of Public Enterprises (DPE) under Ministry of Finance (since 2021). Must first be Miniratna Category-I. Rating \'Excellent\' or \'Very Good\' under MoU in at least 5 of last 8 years. Composite score of 60+ based on 6 performance indicators.'},
+{q:'What are Nidhi Companies?',a:'Registered under Companies Act, 2013 and Nidhi Rules, 2014. Regulated by Ministry of Corporate Affairs (MCA). EXEMPTED from RBI regulation (also exempt: Insurance-IRDAI, Stock Broking/VC-SEBI, Chit Funds-State Governments).'},
+{q:'What is Pre-Packaged Insolvency Resolution Process (PPIRP)?',a:'Introduced via IBC Amendment 2021 for MSMEs ONLY. Debtor-in-Possession (owner stays — unlike CIRP). Only DEBTOR can initiate. Plan ready BEFORE going to court. Time limit: 120 days (90+30). vs CIRP: Any corporate debtor, creditor-in-control, debtor OR creditor initiates, plan found after going to court, 330 days.'},
+{q:'What is the Agriculture Infrastructure Fund (AIF)?',a:'Launched 2020–21. Central sector scheme. Bridges post-harvest management infrastructure gaps. Interest subvention: 3% per annum (up to ₹2 crore, max 7 years). Does NOT provide direct equity to start-ups (Agri-SURE from NABARD does that).'},
+{q:'What is PM-PRANAM?',a:'Programme for Restoration, Awareness, Nourishment and Amelioration of Mother Earth. Objective: decrease reliance on chemical fertilizers; encourage "balanced use of fertilizers."'},
+{q:'What is the White Goods and Pink Tax distinction?',a:'White Goods = large household appliances (fridges, ACs, washing machines) — NOT exempt from GST. Pink Tax = NOT a real/government tax — describes extra cost charged for women\'s products vs men\'s; extra revenue goes to COMPANIES, not government.'},
+{q:'Eight Core Industries (ICI) — descending order of IIP weightage.',a:'Refinery Products > Electricity > Steel > Coal > Crude Oil > Natural Gas > Cement > Fertilizers. Together = 40.27% of IIP weight. Electricity = 19.85%, Steel = 17.92%, Coal = 10.33%, Crude Oil = 8.98%.'},
+{q:'New Development Bank (NDB) — key facts.',a:'Founded at 6th BRICS Summit, Fortaleza, Brazil, 2014. Idea proposed by India at 4th BRICS Summit, Delhi, 2012. India: 20% stake. India\'s approved loan proportion: 28% (2nd highest after China).'},
+{q:'What are Priority Sector Lending (PSL) categories?',a:'Agriculture, MSMEs, Export Credit, Education, Housing, Social Infrastructure, Renewable Energy, Others. All bank loans to MSMEs qualify under PSL.'},
+{q:'FRP vs. MSP — key differences.',a:'FRP (Fair and Remunerative Price) for sugarcane: Legally enforceable under Sugarcane Control Order, 1966. Mills must pay within 14 days. Default → penalties, asset attachment. MSP: NOT legally mandatory — only a benchmark. Private buyers not obligated.'},
+{q:'16th Finance Commission allocation criteria (vs. 15th FC).',a:'<span class="ai">Income Distance: 42.5% (was 45%).</span><span class="ai">Population (2011): 17.5% (was 15%).</span><span class="ai">Area: 10% (was 15%).</span><span class="ai">Demographic Performance: 10% (was 12.5%).</span><span class="ai">Forest &amp; Ecology: 10% (same).</span><span class="ai">Tax &amp; Fiscal Efforts: Dropped (was 2.5%).</span><span class="ai">Contribution to GDP (new): 10%.</span>'},
+{q:'What is the Unified Pension Scheme (UPS)?',a:'Operates within NPS architecture regulated by PFRDA. Minimum pension: ₹10,000/month (after 10+ years service). One-time, one-way switch facility to revert to NPS anytime during service.'},
+{q:'What is NaBFID?',a:'National Bank for Financing Infrastructure and Development. Set up under NaBFID Act, 2021. Regulated and supervised as an All-India Financial Institution (AIFI) by RBI under Sections 45L and 45N of RBI Act, 1934. Principal entity for infrastructure financing.'},
+{q:'What is the Climate Investment Funds (CIF)?',a:'Launched 2008 by World Bank with group of MDBs — NOT at any COP. Only multilateral climate fund working exclusively with MDBs. Partner MDBs: World Bank, ADB, AfDB, EBRD, IDB, IFC. Two-fund architecture: Clean Technology Fund (CTF) + Strategic Climate Fund (SCF).'},
+{q:'What is Ayushman Bharat PM-JAY?',a:'Coverage: up to ₹5 lakh per family per year for secondary and tertiary hospitalization in public and empanelled private hospitals. NOT implemented in West Bengal. All other states/UTs are onboarded.'},
+{q:'What is CPI — who compiles different indices?',a:'<span class="ai">CPI-IW (Industrial Workers) and CPI-AL (Agricultural Labourers): compiled by Labour Bureau.</span><span class="ai">CPI-R (Rural), CPI-U (Urban), CPI-C (Combined/headline): released by National Statistical Office (NSO). Base year: 2012. CPI-C used by RBI for inflation targeting.</span>'},
+{q:'What is the Index of Industrial Production (IIP)?',a:'Measures growth of manufacturing, mining, and electricity sectors. Eight Core Industries = 40.27% of IIP weight.'},
+{q:'What is Minimum Alternative Tax (MAT)?',a:'Ensures companies showing book profits but declaring little taxable income still pay a minimum tax.'},
+{q:'What is Transfer Pricing?',a:'Pricing mechanism when goods/services/intangibles are transferred between associated enterprises of the same MNC in different countries. Influences profit/taxable income allocation among jurisdictions. Distinct from: Dual Pricing (two price levels domestic vs international), Differential Pricing (different prices to different customers), Shadow Pricing (hypothetical prices in cost-benefit analysis).'},
+{q:'What is the Large Exposures Framework (LEF)?',a:'RBI prudential regulation limiting maximum credit exposure a bank can have to a single borrower or group of connected borrowers relative to its capital.'},
+{q:'Key NBFC facts.',a:'Cannot accept DEMAND deposits (can accept term deposits 12–60 months for NBFC-D). Not part of payment/settlement system, cannot issue cheques. 100% FDI permitted. Systemically Important NBFCs (≥₹500 crore assets) CAN use SARFAESI Act. No direct PSL targets (but banks use them for "on-lending"). Non-deposit-taking NBFCs maintain neither SLR nor CRR. Cannot issue Certificates of Deposit.'},
+{q:'What are RAMP and SFURTI schemes?',a:'RAMP: World Bank-supported Central Sector Scheme to improve MSME access to markets, finance, technology. SFURTI: Scheme of Fund for Regeneration of Traditional Industries — organizes traditional industries/artisans into clusters for competitiveness.'},
+{q:'The Central Board of Direct Taxes (CBDT) was established under which Act?',a:'Central Boards of Revenue Act, 1963 (NOT the Income-Tax Act).'},
+{q:'Under which department and ministry does the CBDT operate?',a:'Department of Revenue, Ministry of Finance.'},
+{q:'The Chairman and Members of the CBDT hold what rank in the Government of India?',a:'Special Secretary.'},
+{q:'What entity acts as the "CFO of the Government of India" for debt management?',a:'The Public Debt Management Cell (PDMC).'},
+{q:'What is the long-term goal of the Public Debt Management Cell (PDMC)?',a:'To set up a full Public Debt Management Agency (PDMA).'},
+{q:'What is the 16th Finance Commission\'s significance?',a:'Covers 2026–31. New criteria: "Contribution to GDP" (10%) added. Tax &amp; Fiscal Efforts criteria DROPPED. Vertical devolution share of states: 41% (same as 15th FC).'},
+{q:'What is BharatNet (Amended Program)?',a:'BSNL designated as single Project Management Agency (PMA) for 10 years (August 2023 revision). Funded through Digital Bharat Nidhi (DBN) — replaced Universal Service Obligation Fund (USOF). Total funding: ₹42,068 crore.'},
+{q:'PLI Schemes — 14 sectors covered.',a:'Mobile Manufacturing &amp; Specified Electronic Components, Active Pharmaceutical Ingredients, Medical Devices, Automobiles &amp; Auto Components, Pharmaceuticals, Specialty Steel, Telecom &amp; Networking, Electronic/Technology Products, White Goods (ACs/LEDs), Food Products, Textiles (MMF segment &amp; technical textiles), High efficiency solar PV modules, Advanced Chemistry Cell Battery, Drones &amp; Drone Components.'},
+{q:'What is SFIO?',a:'Serious Fraud Investigation Office. Under Ministry of Corporate Affairs. Constituted as statutory body under Section 211, Companies Act, 2013. Section 212: Once assigned to SFIO, NO other investigating agency (Central or State) can proceed with investigation.'},
+{q:'What is CSR requirement under Companies Act, 2013?',a:'Applicable if in preceding FY: net worth ≥₹500 crore OR turnover ≥₹1000 crore OR net profit ≥₹5 crore (NOT ₹2 crore). CSR expenditure CANNOT be claimed as business expense for income tax. Profit Before Tax (PBT) used for computation.'},
+{q:'What is the Petroleum and Natural Gas Regulatory Board (PNGRB)?',a:'Statutory body under PNGRB Act, 2006. Regulates downstream petroleum and natural gas sector. Grants authorizations for city gas distribution (CGD) networks. Does NOT fix retail prices of petroleum products. Sets technical and safety standards.'},
+{q:'What is the Economic Intelligence Council (EIC)?',a:'Apex body for mitigation of Economic Offences through multi-agency coordination. Chaired by Finance Minister. Central Economic Intelligence Bureau (CEIB) serves as Secretariat. CEIB = executive body under Ministry of Finance, established 1985, national repository for economic offence records.'},
+{q:'What is the Directorate of Revenue Intelligence (DRI)?',a:'NOT a statutory body. Headed by Director General (Special Secretary rank). Under CBIC, Ministry of Finance. Apex anti-smuggling agency — detects contraband, drug trafficking, wildlife/environmental goods trafficking, commercial frauds.'},
+{q:'What is the Investor Education and Protection Fund Authority (IEPFA)?',a:'Statutory body under Section 125, Companies Act, 2013. Under Ministry of Corporate Affairs. Administers IEPF. Refunds unclaimed dividends, matured deposits, debentures to rightful claimants.'},
+]},
+/* ── 5. STARTUPS, TRADE & INTERNATIONAL FINANCE ───────────────── */
+{t:'STARTUPS, TRADE & INTERNATIONAL FINANCE',c:[
+{q:'What is APEC and India\'s status?',a:'Established November 1989, Canberra, Australia. Initiated by Australian PM Bob Hawke. Consensus-based; "open regionalism." India is NOT a member.'},
+{q:'To be a DPIIT-recognized Startup, what is the maximum age of the company from the date of incorporation?',a:'10 years.'},
+{q:'What are the three eligible legal structures for a DPIIT-recognized Startup?',a:'Private Limited Company, Registered Partnership Firm, or LLP.'},
+{q:'What is the annual turnover limit for a DPIIT-recognized Startup?',a:'Must not exceed ₹100 crore in any financial year since incorporation.'},
+{q:'Is there a minimum paid-up capital requirement for a DPIIT-recognized Startup?',a:'No.'},
+{q:'For the Startup India Seed Fund Scheme, a startup must be incorporated for no more than how many years?',a:'2 years at the time of application.'},
+{q:'What is MERCOSUR?',a:'Established 1991 through Treaty of Asunción. Founding members: Argentina, Brazil, Paraguay, Uruguay. Venezuela joined 2012, suspended 2016.'},
+{q:'What is the Liberalised Remittance Scheme (LRS)?',a:'Only RESIDENT INDIVIDUALS (including minors) — NOT corporates, HUFs, trusts. Limit: USD 250,000 per financial year. Prohibited: Gambling, Forex trading, margin calls, FCCBs of Indian companies, transfers to FATF-blacklisted countries.'},
+{q:'What are the components of India\'s Foreign Exchange Reserves?',a:'Foreign Currency Assets (FCA) = largest component. Then: Gold Reserves, Special Drawing Rights (SDRs) with IMF, Reserve Position with IMF (Reserve Tranche Position). Reserve Tranche: 25% of quota paid in foreign currency/gold; 75% in domestic currency.'},
+{q:'What is the Balance of Invisibles?',a:'A component of the Current Account within the BoP that tracks non-physical money movements (like services, remittances, income, and transfers).'},
+{q:'For UNLISTED companies, what percentage of foreign investment is considered FDI?',a:'Any percentage (The 10% threshold does not apply to unlisted companies).'},
+{q:'The 10% threshold rule (below = FPI, above = FDI) applies strictly to which type of companies?',a:'Listed companies.'},
+{q:'Which 1980 treaty established the Latin American Integration Association (LAIA)?',a:'Treaty of Uruguay.'},
+{q:'The Latin American Integration Association (LAIA) preceded which major South American trade bloc?',a:'MERCOSUR.'},
+{q:'Where does India rank globally in terms of coal imports?',a:'2nd largest (trailing only China).'},
+{q:'To be a DPIIT-recognized Startup, a company must not exceed how many years since incorporation?',a:'10 years.'},
+{q:'What is the maximum annual turnover allowed for a DPIIT-recognized Startup?',a:'₹100 crore (in any financial year).'},
+{q:'To apply for the Startup India Seed Scheme, a startup must have been incorporated for not more than how many years?',a:'2 years.'},
+{q:'What are the three eligible legal structures for a DPIIT-recognized Startup?',a:'Private Limited Company, Registered Partnership Firm, or LLP.'},
+{q:'Does a DPIIT-recognized startup have a minimum paid-up capital requirement?',a:'No.'},
+]},
+/* ── 6. REPORTS & PUBLICATIONS ─────────────────────────────────── */
+{t:'REPORTS & PUBLICATIONS',c:[
+{q:'Which organization publishes the Global Financial Stability Report?',a:'IMF (International Monetary Fund).'},
+{q:'Which organization publishes the Global Trade Outlook and Statistics report?',a:'WTO (World Trade Organization).'},
+{q:'Which organization publishes the International Debt Report?',a:'World Bank.'},
+{q:'Which organizations jointly publish the World Economic Situation and Prospects?',a:'UN DESA + UNCTAD + 5 UN Regional Commissions.'},
+{q:'Which organization publishes the Technology and Innovation Report?',a:'UNCTAD. India ranked 36th in 2024 (was 48th in 2022).'},
+{q:'Which organization publishes the World Employment and Social Outlook?',a:'ILO (International Labour Organization).'},
+{q:'Which organization publishes the Global Risks Report?',a:'WEF (World Economic Forum). 20th edition in 2025.'},
+{q:'Which organization publishes the Future of Jobs Report?',a:'WEF (World Economic Forum). Published biennially.'},
+{q:'Which organization publishes the Global Peace Index?',a:'Institute for Economics &amp; Peace (IEP). 2025: Russia = least peaceful (first time); Iceland = most peaceful since 2008.'},
+{q:'Which ministry publishes the ARIIA ranking?',a:'Ministry of Education. (Atal Ranking of Institutions on Innovation Achievements.)'},
+{q:'Which organization publishes the International Migration Outlook?',a:'OECD (Organisation for Economic Co-operation and Development). Published since 2000.'},
+{q:'Which organization publishes the State of Food and Agriculture report?',a:'FAO (Food and Agriculture Organisation). Annual report.'},
+{q:'Which organizations jointly publish the World Cooperative Monitor?',a:'ICA (International Cooperative Alliance) + EURICSE.'},
+]},
+/* ── 7. INTERNATIONAL ORGANIZATIONS & RELATIONS ───────────────── */
+{t:'INTERNATIONAL ORGANIZATIONS & RELATIONS',c:[
+{q:'What is the Wassenaar Arrangement?',a:'First multilateral body for export controls on conventional arms and dual-use technologies. Established 1996 in Wassenaar, Netherlands. Succeeded CoCom. Decisions by consensus. Secretariat: Vienna, Austria.'},
+{q:'What was the original name of the SCO before it was formally renamed in 2001?',a:'The "Shanghai Five" (China, Russia, Kazakhstan, Kyrgyzstan, Tajikistan).'},
+{q:'Which country\'s accession in 2001 led to the group being renamed the Shanghai Cooperation Organisation?',a:'Uzbekistan.'},
+{q:'In what year did India and Pakistan become full members of the SCO?',a:'2017.'},
+{q:'Where was the Second India-CARICOM Summit concluded?',a:'Guyana.'},
+{q:'What acronym did India propose for the seven pillars of cooperation at the India-CARICOM Summit?',a:'C-A-R-I-C-O-M (Capacity Building, Agriculture, Renewable Energy, Innovation, etc.).'},
+{q:'When was the first India-CARICOM Summit held?',a:'2019.'},
+{q:'Match the headquarters: UNESCO, WHO, WTO, UNICEF.',a:'UNESCO (Paris), WHO (Geneva), WTO (Geneva), UNICEF (New York).'},
+{q:'What is the primary focus of the Basel Convention (1989)?',a:'Control of transboundary movements of hazardous wastes and their disposal.'},
+{q:'Who are Jivika Didis?',a:'Community mobilizers leading Self-Help Groups (SHGs) under the Bihar Rural Livelihoods Promotion Society (BRLPS).'},
+{q:'When was the Jivika program launched and who provided the financial aid?',a:'Launched in 2006 with World Bankaid.'},
+{q:'Where is the headquarters of UNEP?',a:'Nairobi, Kenya.'},
+{q:'Name four key publications released by UNEP.',a:'Global Environment Outlook (GEO), Emissions Gap Report, Adaptation Gap Report, and Frontiers Report.'},
+{q:'Name two major environmental campaigns led by UNEP.',a:'#BeatPlasticPollution and Clean Seas Campaign.'},
+{q:'Is the primary role of UNEP weather forecasting?',a:'No. Its main work is environmental governance, standard-setting, and scientific assessment.'},
+{q:'What is the Barakah Nuclear Power Plant?',a:'First large-scale civilian nuclear power facility in the Arab world (UAE). Agreement between NPCIL (India) and ENEC (UAE) for operations and maintenance.'},
+{q:'Arctic Council membership.',a:'8 members: Canada, Denmark, Finland, Iceland, Norway, Russia, Sweden, USA. India has OBSERVER status (along with China, Italy, Singapore, Japan, UK, South Korea).'},
+{q:'What is the Shanghai Cooperation Organisation (SCO) origin?',a:'After accession of Uzbekistan to the "Shanghai Five," it was renamed the Shanghai Cooperation Organisation.'},
+{q:'Where is Chancay Port located?',a:'Peru.'},
+{q:'GCC members and OPEC members.',a:'<span class="ai">GCC (6): UAE, Bahrain, Saudi Arabia, Oman, Qatar, Kuwait.</span><span class="ai">OPEC (12): Algeria, Congo, Equatorial Guinea, Gabon, Iran, Iraq, Kuwait, Libya, Nigeria, Saudi Arabia, UAE, Venezuela.</span>'},
+{q:'India\'s civil nuclear agreements — list key countries.',a:'Argentina, Australia, Bangladesh, Canada, Czech Republic, France, Japan, Kazakhstan, Mongolia, Namibia, Russia, South Korea, Sri Lanka, UK, USA, Uzbekistan, Vietnam.'},
+{q:'What is MIGA?',a:'Multilateral Investment Guarantee Agency. Objective: Promote FDI into developing economies by offering political risk insurance. Protects against: currency inconvertibility, expropriation, war/civil disturbance, breach of contract, non-honouring financial obligations.'},
+{q:'What is the name of India\'s military logistics agreement with the USA?',a:'LEMOA — Logistics Exchange Memorandum of Agreement.'},
+{q:'What is the name of India\'s military logistics agreement with Russia?',a:'RELOS — Reciprocal Exchange of Logistics Agreement. Allows both nations to use military logistics facilities at each other\'s ports, bases, and military installations.'},
+{q:'What is the name of India\'s military logistics agreement with Japan?',a:'ACSA — Acquisition and Cross-Servicing Agreement.'},
+{q:'Which other countries does India have military logistics agreements with?',a:'Australia, France, Singapore, Oman, and South Korea.'},
+{q:'What is the UN Water Convention (1992)?',a:'Formally: Convention on Protection and Use of Transboundary Watercourses and International Lakes. Under UNECE. Adopted in Helsinki (1992), in force since 1996. 2016: opened to all UN member states. India has NOT joined as of 2025.'},
+{q:'What are the QUAD At Sea Observer Mission details?',a:'Launched by Coast Guards of QUAD nations (India, Japan, Australia, USA) per Wilmington Declaration at 6th QUAD Leaders\' Summit (September 2024). Cross-embarkation on US Coast Guard cutter (USCGC Stratton). Enhances maritime domain awareness and interoperability.'},
+{q:'What is the ranking of the world\'s top three domestic aviation markets?',a:'USA (1st) > China (2nd) > India (3rd).'},
+{q:'Name the six member states of the Gulf Cooperation Council (GCC).',a:'UAE, Bahrain, Saudi Arabia, Oman, Qatar, and Kuwait.'},
+{q:'Name the 12 member states of OPEC.',a:'Algeria, Congo, Equatorial Guinea, Gabon, Iran, Iraq, Kuwait, Libya, Nigeria, Saudi Arabia, UAE, and Venezuela.'},
+{q:'Which militia controls Sanaa (Yemen) and has been attacking Red Sea shipments?',a:'Houthi militia.'},
+{q:'Why did the Houthi attacks force companies to reroute cargo around Africa instead of using the Suez Canal?',a:'The militia claimed solidarity with Palestinians, leading to international shipping risks and retaliatory strikes by the US and Britain.'},
+{q:'Why was the Iranian city of Kerman in the news recently?',a:'It was the site of twin bombings at a memorial for Qassem Soleimani; it is the worst terror attack in Iran\'s history (claimed by ISIS).'},
+{q:'In what year was the Inter-State Council established and on whose recommendation?',a:'1990, on the recommendation of the Sarkaria Commission.'},
+{q:'Who are the members of the Inter-State Council?',a:'Chairman: Prime Minister. Members: CMs of all States/UTs (with legislatures), Administrators of UTs (without legislatures), and designated Union Ministers.'},
+]},
+/* ── 8. MILITARY OPERATIONS & SPACE MISSIONS ───────────────────── */
+{t:'MILITARY OPERATIONS & SPACE MISSIONS',c:[
+{q:'What is the STAR missile developed by DRDO?',a:'Supersonic TARget missile; used to train air defence units by mimicking supersonic anti-ship and cruise missiles.'},
+{q:'What is the speed and propulsion system of the STAR missile?',a:'Speed: Mach 1.8–2.5; Two-stage propulsion (solid booster + Liquid Fuel Ramjet).'},
+{q:'What is the operational range and altitude of the STAR missile?',a:'Range: 55–175 km; Altitude: 100 m to 10 km.'},
+{q:'What was Operation Sagar Bandhu (Nov 2025)?',a:'India\'s rapid HADR mission to support Sri Lanka after Cyclone Ditwah.'},
+{q:'What was Operation Brahma (April 2025)?',a:'Humanitarian and disaster relief mission following a devastating earthquake in Myanmar.'},
+{q:'What was Operation Sindhu (June 2025)?',a:'Mission to evacuate Indian nationals from conflict zones in Iran and Israel.'},
+{q:'What is the TRACERS mission?',a:'Tandem Reconnection and Cusp Electrodynamics Reconnaissance Satellites. NASA. Twin satellites studying Earth\'s magnetosphere — specifically how solar wind interacts with Earth\'s magnetic field at polar cusps. Launched July 2025.'},
+{q:'What is the Axiom Mission-4 (Ax-4)?',a:'Private crewed mission by Axiom Space + NASA collaboration to the International Space Station (ISS). Launched June 2025 aboard SpaceX Falcon 9. Focus: microgravity experiments and human spaceflight operations in LEO.'},
+{q:'What is Tianwen-3?',a:'China\'s CNSA planned Mars Sample Return mission — to collect and bring Martian soil and rock samples back to Earth by early 2030s. Successor to Tianwen-1.'},
+{q:'What is the EnVision mission?',a:'ESA mission to study Venus\'s atmosphere, geology, and interior structure using radar and spectrometry. Scheduled for early 2030s.'},
+{q:'What is the ESCAPADE mission?',a:'Escape and Plasma Acceleration and Dynamics Explorers. NASA mission — twin small satellites to study how solar wind interacts with Mars\'s magnetosphere and how atmospheric particles escape. To be launched on Blue Origin\'s New Glenn.'},
+]},
+/* ── 9. CULTURE, FESTIVALS & HERITAGE ─────────────────────────── */
+{t:'CULTURE, FESTIVALS & HERITAGE',c:[
+{q:'What is Kharchi Puja?',a:'Festival in TRIPURA (NOT Uttarakhand). Worship of Fourteen Gods at Chaturdash Devta Temple. Held in month of Ashar (July).'},
+{q:'What is Etikoppaka Bommalu?',a:'400-year-old eco-friendly wooden toy craft from Etikoppaka village, Andhra Pradesh.'},
+{q:'What is Lakkundi?',a:'Ancient temple town in Gadag district, Karnataka (~70 km from Hubballi). Known as Lokki Gundi. Prominent during Western Chalukya period (10th–12th centuries AD). Known for intricate soapstone carvings.'},
+{q:'What is Ricin?',a:'Naturally occurring toxic glycoprotein in castor beans. First isolated 1888 by Peter Hermann Stillmark. Type 2 ribosome-inactivating protein — blocks protein synthesis → cell death. Schedule 1 substance under Chemical Weapons Convention (CWC). Category B biological threat (CDC). NO antidote exists.'},
+{q:'What is Ricin and where is it naturally found?',a:'A naturally occurring toxic glycoprotein found in castor beans.'},
+{q:'What is the biological mechanism of Ricin?',a:'It is a Type 2 ribosome-inactivating protein (RIP) that blocks protein synthesis in mammalian cells, leading to cell death.'},
+{q:'How is Ricin classified under international chemical and biological safety standards?',a:'Listed as a Schedule 1 substance under the Chemical Weapons Convention (CWC) and a Category B biological threat agent by the US CDC.'},
+{q:'Is there an antidote for Ricin poisoning?',a:'No; treatment is limited to supportive care and rapid toxin removal.'},
+{q:'What is the Aoleang Festival?',a:'Spring festival of the Konyak tribe, Nagaland. Celebrated in the first week of April. Marks end of old year and welcomes new year with spring. Prayers offered for bountiful harvest.'},
+{q:'What is Chapchar Kut?',a:'Major Mizo festival celebrated after forest clearing operations. Held in March. Features Cheraw (bamboo dance), music, traditional games.'},
+{q:'What is the Raulane Festival?',a:'Traditional festival in the Kinnaur region and villages like Sangla and Kalpa, Himachal Pradesh. Held for 5 days starting the day after Holi. Features bridal-style attire — men as grooms, women as brides. Celebrates farewell to winter mountain fairies and welcomes harvest season.'},
+{q:'What is the Wangala Festival?',a:'Also called the "100 Drums Festival." Celebrated by the Garo tribe to honor Saljong (the Sun God) after the harvest. Known for rhythmic drum performances and colorful dances.'},
+{q:'What is the Wangala Festival also known as?',a:'The "100 Drums Festival."'},
+{q:'Which tribe celebrates the Wangala Festival, and which deity is honored?',a:'The Garo tribe; they honor Saljong (the Sun God) after the harvest.'},
+{q:'What are the key performance features of the Wangala Festival?',a:'Rhythmic drum performances, colorful costumes, and energetic dances.'},
+{q:'Men\'s Asia Hockey Cup 2025 results.',a:'Host: Rajgir, Bihar. India defeated South Korea 4–1 in final. Ended 8-year wait. Direct qualifier for 2026 FIH Hockey World Cup (Belgium and Netherlands).'},
+{q:'2026 Commonwealth Games facts.',a:'Glasgow, Scotland. July 23–August 2, 2026 (23rd edition). Mascot: Finnie (unicorn with traffic cone horn). Dropped sports: Hockey, Badminton, Wrestling, Cricket, Squash, Shooting, Table Tennis, Road Racing.'},
+{q:'What are Presidential Colours?',a:'Highest honor conferred upon a military/paramilitary unit by the President of India (Supreme Commander of Armed Forces). Recognizes exceptional service in peace or war.'},
+{q:'What are the three categories for which the Kavli Prize is awarded biennially?',a:'Astrophysics, Nanoscience, and Neuroscience.'},
+{q:'Who established the Kavli Prize?',a:'Norwegian-American philanthropist Fred Kavli.'},
+{q:'What is the Turner Prize?',a:'An annual award established in 1984 for a British visual artist (including immigrants working in Britain) for outstanding contemporary art.'},
+{q:'After which famous British painter is the Turner Prize named?',a:'J.M.W. Turner.'},
+{q:'Who awards the Equator Prize?',a:'The UNDP (through the Equator Initiative).'},
+{q:'What does the Equator Prize recognize?',a:'Indigenous Peoples and local communities for nature-based solutions that reduce poverty through biodiversity conservation.'},
+{q:'What is the Kimchi process vs Kimberlite?',a:'Kimberly Process = prevent conflict diamond trade. Kimberlite = rock formation where diamonds are found (not in notes but conceptual).'},
+{q:'What is Japan Encephalitis?',a:'Vector-borne disease transmitted by mosquitoes.'},
+{q:'What is the Gateway of India\'s significance?',a:'(Not explicitly in notes — see surrounding content for accuracy.)'},
+{q:'What is Mariana Mazzucato known for?',a:'Italian-American economist. Book "The Entrepreneurial State" (2013) — argues the state, not just private sector, drives innovation and risk-taking.'},
+]},
+/* ── 10. DEMOGRAPHICS & POPULATION ─────────────────────────────── */
+{t:'DEMOGRAPHICS & POPULATION',c:[
+{q:'What is the Crude Birth Rate (CBR)?',a:'Total live births in a year divided by the total mid-year population × 1000. "Crude" because the denominator includes everyone — men, children, elderly.'},
+{q:'What is the General Fertility Rate (GFR)?',a:'Total live births divided by the number of women of childbearing age (15–49 years) × 1000. More refined than CBR.'},
+{q:'What is the Total Fertility Rate (TFR)?',a:'The total number of children an average woman will have over her entire childbearing lifetime, assuming current age-specific fertility rates apply throughout.'},
+{q:'What is the Gross Reproduction Rate (GRR)?',a:'Like TFR but counts ONLY female babies. Assumes the mother survives her entire reproductive period without dying.'},
+{q:'What is the Net Reproduction Rate (NRR)?',a:'Like GRR (counts only daughters) but ALSO factors in mortality — the statistical reality that some women die before completing their reproductive years. Most realistic measure of population replacement.'},
+{q:'What NRR value indicates a population is exactly replacing itself?',a:'NRR = 1. Above 1 = growing; below 1 = declining.'},
+]},
+/* ── 11. AGRICULTURE, BOARDS & COMMODITIES ─────────────────────── */
+{t:'AGRICULTURE, BOARDS & COMMODITIES',c:[
+{q:'What is the Jute sector?',a:'Bangladesh = largest exporter of raw jute fiber. India = world\'s largest producer and consumer of jute GOODS (finished products). Retting = process of loosening jute fiber from stalk via microbial action (bacteria and fungi break down pectin).'},
+{q:'Where is the Inland Container Depot (ICD) Dadri located?',a:'Greater Noida, UP.'},
+{q:'What is the significance of ICD Dadri?',a:'It is India\'s largest and busiest multimodal logistics hub (linked to ports like Mumbai and Mundra).'},
+{q:'What does PACS stand for?',a:'Primary Agricultural Credit Societies (short-term cooperative societies).'},
+{q:'Under which schedule and subject does "Cooperation" (regarding PACS) fall?',a:'It is a State subject under the Seventh Schedule.'},
+{q:'Who registers and governs PACS?',a:'The State Registrar of Cooperative Societies.'},
+{q:'The Coconut Development Board operates under which ministry?',a:'Ministry of Agriculture &amp; Farmers Welfare.'},
+{q:'Where is the headquarters of the Coconut Development Board?',a:'Kochi.'},
+{q:'Where are the four regional offices of the Coconut Development Board?',a:'Bengaluru, Chennai, Guwahati, Patna.'},
+{q:'Dalhan Aatmanirbharta Mission.',a:'2025–26 to 2030–31 (6 years). Outlay: ₹11,440 crore. Self-sufficiency in Tur, Urad, Masoor by 2027. Independence from imports by 2030–31. Targets: 45% production increase, 28% yield improvement. ~80% of pulses cultivation is rain-fed.'},
+{q:'Which ministry controls the Coffee, Tea, Rubber, Spices, and Tobacco Boards?',a:'Ministry of Commerce and Industry.'},
+{q:'Under which ministry do the Central Silk Board, Cotton Corporation of India (CCI), and Jute Corporation of India (JCI) fall?',a:'Ministry of Textiles.'},
+{q:'Which ministry oversees the National Dairy Development Board (NDDB) and National Fisheries Development Board (NFDB)?',a:'Ministry of Fisheries, Animal Husbandry and Dairying (carved out in 2019).'},
+{q:'The Coconut Development Board and the National Bee Board are under which ministry?',a:'Ministry of Agriculture &amp; Farmers Welfare.'},
+{q:'India\'s Major Agricultural/Commodity Boards — Ministry-wise.',a:'<span class="ai">Ministry of Commerce and Industry: Coffee Board (Bengaluru), Tea Board (Kolkata), Rubber Board (Kottayam), Spices Board (Kochi), Tobacco Board (Guntur), National Turmeric Board, APEDA, MPEDA</span><span class="ai">Ministry of Agriculture: NHB (Gurugram), Coconut Development Board (Kochi), CACP, NCDC, SFAC (implements e-NAM), NRAA, PPV&amp;FRA, National Bee Board</span><span class="ai">Ministry of Fisheries, Animal Husbandry and Dairying: NDDB (Anand, Gujarat), NFDB (Hyderabad), AWBI</span><span class="ai">Ministry of Textiles: Central Silk Board (Bengaluru), CCI (Navi Mumbai), JCI (Kolkata)</span><span class="ai">Ministry of Consumer Affairs: FCI, Central Warehousing Corporation</span>'},
+]},
+/* ── 12. GOVERNANCE, LAW & PORTS ───────────────────────────────── */
+{t:'GOVERNANCE, LAW & PORTS',c:[
+{q:'Which port is India\'s only major RIVERINE major port?',a:'Syama Prasad Mookerjee Port (formerly Kolkata Port), on the Hooghly River.'},
+{q:'Which is India\'s FIRST corporatized major port?',a:'Kamarajar Port (formerly Ennore Port), Tamil Nadu. It is a coastal port (NOT riverine), established as a public limited company under the Companies Act.'},
+{q:'Which port currently handles approximately 50% of India\'s containerized cargo?',a:'JNPT (Jawaharlal Nehru Port Trust), Navi Mumbai.'},
+{q:'Which port overtook Deendayal Port (Kandla) as India\'s top cargo port?',a:'Paradip Port Authority, Odisha (handled 14.13 MMT as of January 2025).'},
+{q:'What is Saint Martin Island Port associated with?',a:'Bangladesh. It is the only coral island of Bangladesh.'},
+{q:'What are PVTGs?',a:'Particularly Vulnerable Tribal Groups — 75 groups identified. Characteristics: declining/stagnant population, low literacy, pre-agricultural technology, economically backward. Bondas: Khairaput block, Malkangiri district, ODISHA (NOT Maharashtra). Austroasiatic tribe.'},
+{q:'In which creative field is Jaipur, Rajasthan listed under the UNESCO Creative Cities Network?',a:'Crafts and Folk Arts.'},
+{q:'In which creative field is Varanasi, Uttar Pradesh listed under UNESCO Creative Cities?',a:'Music.'},
+{q:'In which creative field is Chennai, Tamil Nadu listed under UNESCO Creative Cities?',a:'Music.'},
+{q:'In which creative field is Mumbai, Maharashtra listed under UNESCO Creative Cities?',a:'Film.'},
+{q:'In which creative field is Hyderabad, Telangana listed under UNESCO Creative Cities?',a:'Gastronomy.'},
+{q:'In which creative field is Srinagar, J&amp;K listed under UNESCO Creative Cities?',a:'Crafts and Folk Arts.'},
+{q:'In which creative field is Kozhikode, Kerala listed under UNESCO Creative Cities?',a:'Literature.'},
+{q:'In which creative field is Gwalior, Madhya Pradesh listed under UNESCO Creative Cities?',a:'Music.'},
+{q:'In which creative field is Lucknow, Uttar Pradesh listed under UNESCO Creative Cities?',a:'Gastronomy.'},
+{q:'What is the primary purpose of Schedule M under the Drugs and Cosmetics Act?',a:'It mandates Good Manufacturing Practices (GMPs) for pharmaceutical units in India to ensure drug safety and quality.'},
+{q:'The 2023–2024 revision of Schedule M aligns India\'s GMP framework with which global standards?',a:'WHO-GMP and PIC/S (Pharmaceutical Inspection Co-operation Scheme).'},
+{q:'What is the focus of Schedule M under the Drugs and Cosmetics Act?',a:'It lays down Good Manufacturing Practices (GMPs) for pharmaceutical units in India to ensure drug safety and quality.'},
+{q:'The 2023–2024 revision of Schedule M aligns India\'s standards with which two global frameworks?',a:'WHO-GMP and PIC/S (Pharmaceutical Inspection Co-operation Scheme).'},
+{q:'Which act conferred statutory recognition to the Maritime State Development Council (MSDC)?',a:'The Indian Ports Act, 2025.'},
+{q:'What are the primary advisory roles of the Maritime State Development Council (MSDC)?',a:'Advises the Central Government on national planning, port efficiency, connectivity, and legislative reforms.'},
+{q:'What regulatory powers does the MSDC have regarding port data?',a:'It issues guidelines on tariff transparency and the collection/dissemination of port data.'},
+{q:'What is the Kimberley Process?',a:'Tripartite (governments + diamond industry + civil society). Prevents trade in "conflict diamonds." India is founding member.'},
+{q:'What is the National Crime Records Bureau (NCRB)?',a:'Established 1986. Non-statutory body (Government Resolution). Under Ministry of Home Affairs. Manages: CCTNS (launched 2009), NDSO, Online Cyber-Crime Reporting Portal, Central Finger Print Bureau. Three annual reports: Crime in India, Accidental Deaths &amp; Suicides in India, Prison Statistics India.'},
+{q:'PNG vs LPG — key differences.',a:'<span class="ai">PNG: Primarily methane (85–95%). Lighter than air. Transported through pipelines. Calorific value ~35–40 MJ/m³.</span><span class="ai">LPG: Propane (C₃H₈) + Butane (C₄H₁₀). Heavier than air. Stored in cylinders under pressure. Calorific value ~90–94 MJ/m³ (more energy-dense but PNG more efficient for continuous use).</span>'},
+]},
+/* ── 13. POLITICAL PHILOSOPHY & THINKERS ───────────────────────── */
+{t:'POLITICAL PHILOSOPHY & THINKERS',c:[
+{q:'Which political thinker is famously associated with the distinction between Negative Liberty and Positive Liberty?',a:'Isaiah Berlin.'},
+{q:'Who formulated the modern concept of sovereignty in the 1576 work "Six Books of the Commonwealth"?',a:'Jean Bodin.'},
+{q:'What is Robert Michels\' "Iron Law of Oligarchy"?',a:'The theory that all organizations inevitably become oligarchic (ruled by a small elite).'},
+{q:'Who developed the concept of "polyarchy" to describe pluralistic democracy?',a:'Robert Dahl.'},
+{q:'Who authored "Clash of Civilizations", arguing that post-Cold War conflicts would occur along cultural lines?',a:'Samuel Huntington.'},
+{q:'What did Francis Fukuyama propose in his "End of History" theory?',a:'That liberal democracy is the ultimate and final form of human governance.'},
+]},
+];
+
+/* ── STATE & ENGINE ── */
+const S={ti:0,qi:0,flipped:false,mode:'all',res:{},q:[]};
+function key(ti,ci){return ti+'-'+ci}
+function getR(ti,ci){return S.res[key(ti,ci)]}
+function setR(ti,ci,r){S.res[key(ti,ci)]=r}
+function cur(){return S.q[S.qi]}
+function card(){const c=cur();return c?T[c.ti].c[c.ci]:null}
+function buildQ(){S.q=[];const tis=(S.ti===-1)?T.map((_,i)=>i):[S.ti];tis.forEach(ti=>T[ti].c.forEach((_,ci)=>{if(S.mode==='all'||getR(ti,ci)==='incorrect')S.q.push({ti,ci});}));S.qi=0;}
+function topicStats(ti){let cor=0;T[ti].c.forEach((_,ci)=>{if(getR(ti,ci)==='correct')cor++;});return{cor,tot:T[ti].c.length};}
+function globalStats(){let tot=0,cor=0,inc=0;T.forEach((tp,ti)=>tp.c.forEach((_,ci)=>{tot++;const r=getR(ti,ci);if(r==='correct')cor++;else if(r==='incorrect')inc++;}));return{tot,cor,inc};}
+function renderSB(){const sb=document.getElementById('sb');const gs=globalStats();let h='<div class="sb-hd">Topics</div>';h+=`<button class="tb${S.ti===-1?' act':''}" onclick="selT(-1)">All Topics<span class="tp">${gs.cor}/${gs.tot}</span></button>`;T.forEach((tp,i)=>{const st=topicStats(i);const done=st.cor===st.tot&&st.tot>0;h+=`<button class="tb${S.ti===i?' act':''}${done?' done':''}" onclick="selT(${i})">${tp.t}<span class="tp${done?' dp':''}">${st.cor}/${st.tot}</span></button>`;});sb.innerHTML=h;}
+function renderCard(){const cd=card();const tot=S.q.length;document.getElementById('cpos').textContent=tot?(S.qi+1)+' / '+tot:'0 / 0';document.getElementById('pfill').style.width=tot?((S.qi+1)/tot*100)+'%':'0%';const ci=document.getElementById('ci');ci.classList.remove('fl');S.flipped=false;document.getElementById('na-p').disabled=S.qi===0;document.getElementById('na-n').disabled=S.qi>=tot-1;if(!cd){document.getElementById('fq').textContent=S.mode==='incorrect'?'🎉 No incorrect cards! All done.':'No cards available.';document.getElementById('fa').innerHTML='';document.getElementById('fbadge').style.display='none';return;}document.getElementById('fq').textContent=cd.q;document.getElementById('fa').innerHTML=cd.a;const c=cur();const r=getR(c.ti,c.ci);const fb=document.getElementById('fbadge');if(r==='correct'){fb.style.display='flex';fb.className='fbadge c';fb.textContent='✓';}else if(r==='incorrect'){fb.style.display='flex';fb.className='fbadge i';fb.textContent='✗';}else fb.style.display='none';setTimeout(()=>{const ff=document.getElementById('cf-front');const bk=document.getElementById('cf-back');const h=Math.max(ff.scrollHeight,bk.scrollHeight,380);ci.style.minHeight=h+'px';ff.style.minHeight=h+'px';bk.style.minHeight=h+'px';},20);updateGS();}
+function updateGS(){const gs=globalStats();document.getElementById('gs-t').textContent=gs.tot;document.getElementById('gs-c').textContent=gs.cor;document.getElementById('gs-i').textContent=gs.inc;}
+function flip(){if(!S.q.length)return;S.flipped=!S.flipped;document.getElementById('ci').classList.toggle('fl',S.flipped);}
+function handleClick(e){if(e.target.tagName==='BUTTON')return;if(!S.flipped)flip();}
+function mark(r){const c=cur();if(!c)return;setR(c.ti,c.ci,r);renderSB();setTimeout(()=>{if(S.mode==='incorrect'){const oi=S.qi;buildQ();S.qi=Math.min(oi,Math.max(0,S.q.length-1));}else if(S.qi<S.q.length-1)S.qi++;renderCard();},280);}
+function go(d){S.qi=Math.max(0,Math.min(S.q.length-1,S.qi+d));renderCard();}
+function selT(ti){S.ti=ti;buildQ();renderSB();renderCard();}
+function setMode(m){S.mode=m;document.getElementById('mb-all').classList.toggle('act',m==='all');document.getElementById('mb-inc').classList.toggle('act',m==='incorrect');buildQ();renderCard();}
+function resetAll(){if(!confirm('Reset all results?'))return;S.res={};buildQ();renderSB();renderCard();}
+document.addEventListener('keydown',e=>{if(['BUTTON','INPUT'].includes(document.activeElement.tagName))return;if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();}else if(e.key==='ArrowRight'||e.key.toLowerCase()==='l')go(1);else if(e.key==='ArrowLeft'||e.key.toLowerCase()==='h')go(-1);else if(e.key.toLowerCase()==='c'&&S.flipped)mark('correct');else if(e.key.toLowerCase()==='x'&&S.flipped)mark('incorrect');});
+function init(){S.ti=0;buildQ();renderSB();renderCard();}
+init();
+</script>
+</body>
+</html>
